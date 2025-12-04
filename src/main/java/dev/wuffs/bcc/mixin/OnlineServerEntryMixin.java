@@ -15,6 +15,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.Optional;
+
 @Mixin(value = ServerSelectionList.OnlineServerEntry.class)
 public class OnlineServerEntryMixin {
     @Shadow
@@ -30,11 +32,11 @@ public class OnlineServerEntryMixin {
         int m = mouseX - x;
         int n = mouseY - y;
         ServerDataExtension data = ((ServerDataExtension) serverData);
-        BetterStatus betterData = data.getBetterData();
+        Optional<BetterStatus> betterData = data.getBetterData();
 
-        if (betterData == null || BetterStatusServerHolder.INSTANCE.getStatus() == null) {
+        if (!betterData.isPresent() || BetterStatusServerHolder.INSTANCE.getStatus() == null) {
             return;
         }
-        BCCMultiplayerAddon.drawBCCChecker(this.screen, betterData, guiGraphics, x, y, entryWidth, m, n);
+        BCCMultiplayerAddon.drawBCCChecker(this.screen, betterData.get(), guiGraphics, x, y, entryWidth, m, n);
     }
 }

@@ -5,17 +5,19 @@ import dev.wuffs.bcc.data.BetterStatus;
 import net.minecraft.client.multiplayer.ServerData;
 import org.spongepowered.asm.mixin.Mixin;
 
+import java.util.Optional;
+
 @Mixin(ServerData.class)
 public class ServerDataMixin implements ServerDataExtension {
-    public BetterStatus betterStatus;
+    public Optional<BetterStatus> betterStatus = Optional.empty();
 
     @Override
     public void setBetterData(BetterStatus status) {
-        this.betterStatus = status;
+        this.betterStatus = Optional.of(status);
     }
 
     @Override
-    public BetterStatus getBetterData() {
+    public Optional<BetterStatus> getBetterData() {
         return this.betterStatus;
     }
 }

@@ -11,6 +11,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.Optional;
+
 @Mixin(targets = "net/minecraft/client/multiplayer/ServerStatusPinger$1")
 //@Mixin(ServerStatusPinger.class)
 public class ServerStatusPingerMixin {
@@ -28,7 +30,9 @@ public class ServerStatusPingerMixin {
             )
     )
     void onHandleResponse(ClientboundStatusResponsePacket packet, CallbackInfo ci) {
-        BetterStatus betterData = ((ServerDataExtension) (Object) packet.status()).getBetterData();
-        ((ServerDataExtension) val$serverData).setBetterData(betterData);
+        Optional<BetterStatus> betterData = ((ServerDataExtension) (Object) packet.status()).getBetterData();
+        if (betterData.isPresent()) {
+            ((ServerDataExtension) val$serverData).setBetterData(betterData.get());
+        }
     }
 }
