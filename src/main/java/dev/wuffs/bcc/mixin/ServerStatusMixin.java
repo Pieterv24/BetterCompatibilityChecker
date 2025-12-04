@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.wuffs.bcc.contract.ServerDataExtension;
 import dev.wuffs.bcc.data.BetterStatus;
+import dev.wuffs.bcc.data.BetterStatusServerHolder;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.protocol.status.ServerStatus;
@@ -24,7 +25,7 @@ public class ServerStatusMixin implements ServerDataExtension {
     @Mutable
     public static Codec<ServerStatus> CODEC;
 
-    private Optional<BetterStatus> betterStatus = Optional.empty();
+    private Optional<BetterStatus> betterStatus = Optional.of(BetterStatusServerHolder.INSTANCE.getStatus());
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void modifyCodec(CallbackInfo ci) {
